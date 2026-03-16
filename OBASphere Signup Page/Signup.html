@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Elements Showcase</title>
+    <style>
+   *{
+      padding: 0;
+      margin: o;
+      box-sizing: border-box;
+   }
+
+   h1{
+      text-align: center;
+      background-color: rgb(175, 12, 175);
+      color: white;
+      padding: 20px;
+   }
+   
+    #myDash{
+      text-align: center;
+       background-color:  purple;
+      padding: 10px;
+   
+   }
+
+   .sub a{
+      background-color: rgb(77, 19, 43);
+      padding: 10px;
+      text-align: center;
+      color: aliceblue;
+      border-radius: 3px;
+      
+      
+   }
+
+   a{
+      text-decoration: none;
+   }
+
+   input[type=text] , input[type=email] , input[type=password]  {
+      width: 100%;
+      padding: 9px 8px;
+      margin: 7px 0px;
+      box-sizing: border-box;
+      text-align: center;
+ 
+   }
+
+   body{
+      background-image: linear-gradient(purple,blue,  red);
+   }
+
+   .form{
+      background-color: white ;
+      padding: 50px;
+      width: 100%;
+      margin: auto;
+      max-width: 400px;
+   }
+   .enter{
+      text-align: center;
+   }
+   .oba{
+      width: 50%;
+      align-content: center;
+      margin-left: 25%;
+      display: block;
+      color: purple;
+   }
+
+     /* 📱 Tablet view */
+    @media (min-width: 600px) {
+      .form {
+        width: 60%;
+      }
+    }
+
+    /* 💻 Desktop view */
+    @media (min-width: 1024px) {
+      .form {
+        width: 30%;
+}
+    }
+   </style>
+</head>
+
+    
+<body>
+   
+    <div class="form">
+
+    <form>
+      <img src="logo-purple.png" class="oba" alt="">
+        
+      <h4 style="text-align: center;">Sign In</h4>
+     
+    
+
+    <label for="fullname">Full Name:</label><br>
+    <input type="text" id="fullname" name="fullname"><br><br>
+
+    <label for="username">Username:</label><br>
+    <input type="text" id="username" name="username"><br><br>
+
+
+    <label for="email">Email Address:</label><br>
+    <input type="email" id="email" name="email"><br><br>
+
+    <label for="phone">Phone:</label><br>
+    <input type="text" id="fullname" name="fullname"><br><br>
+
+    <label for="fullname">Refferal username </label><br>
+    <input type="text" id="rfname" name="rfname"><br><br>
+
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" name="password"><br><br>
+
+     <label for="password"> Confirm Password:</label><br>
+    <input type="password" id="password" name="password"><br><br>
+
+    <label for="gender">Gender:</label><br>
+    <input type="radio" name="gender" id="" value="female">
+    <label for="female">Female</label> <br>
+
+    <input type="radio" name="gender" id="" value="male">
+    <label for="male">Male</label><br><br>
+
+
+
+     <label>Skills:</label><br>
+        <input type="checkbox" id="html" name="skills" value="HTML">
+        <label for="html">HTML</label><br>
+        <input type="checkbox" id="css" name="skills" value="CSS">
+        <label for="css">CSS</label><br>
+        <input type="checkbox" id="css" name="skills" value="JavaScrip">
+        <label for="javascript">JavaScript<br>
+        <input type="checkbox" id="ui/ux" name="skills" value="UI/UX">
+    <label for="ui/ux">UI/UX</label><br><br>
+
+    
+    <p class="sub"><a href="Obalogin.html">Sign Up</a></p> <br>
+    <p class="enter">Already a Member <a href="Obalogin.html">Sign in</a></p>
+
+  </form>
+    </div>
+
+   
+</body>
+</html>
