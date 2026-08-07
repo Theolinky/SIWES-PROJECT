@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="dom.css">
+</head>
+<body>
+    
+</body>
+</html>
+
+<div class="container">
+
+    <!-- Country -->
+    <label for="country">Country</label>
+
+    <select id="country">
+            <option value="">Select Country</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="Ghana">Ghana</option>
+            <option value="United States">United States</option>
+            <option value="Canada">Canada</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="South Africa">South Africa</option>
+            <option value="Kenya">Kenya</option>
+            <option value="India">India</option>
+            <option value="China">China</option>
+            <option value="Brazil">Brazil</option>
+
+    </select>
+
+    <br><br>
+
+    <!-- State -->
+    <label for="state">State</label>
+
+    <select id="state">
+        <option value="">Select State</option>
+    </select>
+
+        <input
+    type="text"
+    id="stateInput"
+    placeholder="Enter your state"
+    style="display: none;">
+
+    <br><br>
+
+    <!-- City -->
+    <label for="city">City</label>
+
+    <select id="city">
+        <option value="">Select City</option>
+    </select>
+
+    <input
+    type="text"
+    id="cityInput"
+    placeholder="Enter your city"
+    style="display: none;">
+
+</div>
+
+<script>
+    const country = document.getElementById("country");
+const state = document.getElementById("state");
+const city = document.getElementById("city");
+
+const stateInput = document.getElementById("stateInput");
+const cityInput = document.getElementById("cityInput");
+
+const data = {
+
+    Nigeria: {
+
+        Lagos: [
+            "Ikeja",
+            "Ikorodu",
+            "Epe",
+            "Lekki"
+        ],
+
+        Oyo: [
+            "Ibadan",
+            "Ogbomosho",
+            "Oyo Town"
+        ],
+
+        Ekiti: [
+            "Ado Ekiti",
+            "Ikole",
+            "Oye"
+        ]
+
+    },
+
+    Ghana: {
+
+        Ashanti: [
+            "Kumasi",
+            "Obuasi"
+        ],
+
+        GreaterAccra: [
+            "Accra",
+            "Tema"
+        ]
+
+    }
+
+};
+
+
+country.addEventListener("change", function () {
+
+    state.innerHTML = '<option value="">Select State</option>';
+    city.innerHTML = '<option value="">Select City</option>';
+
+    let selectedCountry = country.value;
+
+    if (selectedCountry === "Nigeria") {
+
+    // Show the dropdowns
+    state.style.display = "block";
+    city.style.display = "block";
+
+    // Hide the text inputs
+    stateInput.style.display = "none";
+    cityInput.style.display = "none";
+
+} else {
+
+    // Hide the dropdowns
+    state.style.display = "none";
+    city.style.display = "none";
+
+    // Show the text inputs
+    stateInput.style.display = "block";
+    cityInput.style.display = "block";
+
+    return;
+
+}
+
+
+    if (data[selectedCountry]) {
+
+        for (let stateName in data[selectedCountry]) {
+
+            let option = document.createElement("option");
+
+            option.value = stateName;
+            option.textContent = stateName;
+
+            state.appendChild(option);
+
+        }
+
+    }
+
+});
+
+state.addEventListener("change", function () {
+
+    city.innerHTML = '<option value="">Select City</option>';
+
+    let selectedCountry = country.value;
+    let selectedState = state.value;
+
+    if (data[selectedCountry][selectedState]) {
+
+        data[selectedCountry][selectedState].forEach(function (cityName) {
+
+            let option = document.createElement("option");
+
+            option.value = cityName;
+            option.textContent = cityName;
+
+            city.appendChild(option);
+
+        });
+
+    }
+
+});
+</script>

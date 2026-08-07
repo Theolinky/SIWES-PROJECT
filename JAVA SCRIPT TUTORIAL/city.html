@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Country State City Search</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+}
+
+.container{
+    width:300px;
+    margin:50px auto;
+}
+
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+}
+
+
+#countryList{
+    border:1px solid #ccc;
+    display:none;
+}
+
+
+#countryList div{
+    padding:10px;
+    cursor:pointer;
+}
+
+
+#countryList div:hover{
+    background:#eee;
+}
+
+
+#stateInput,
+#cityInput{
+    display:none;
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<label>Country</label>
+
+<input 
+type="text"
+id="country"
+placeholder="Search or type country"
+autocomplete="off">
+
+
+<div id="countryList"></div>
+
+
+<br><br>
+
+
+<label>State</label>
+
+
+<select id="state">
+
+<option value="">
+Select State
+</option>
+
+</select>
+
+
+<input 
+type="text"
+id="stateInput"
+placeholder="Enter your state/province">
+
+
+
+<br><br>
+
+
+
+<label>City</label>
+
+
+<select id="city">
+
+<option value="">
+Select City
+</option>
+
+</select>
+
+
+<input
+type="text"
+id="cityInput"
+placeholder="Enter your city">
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+const countries = {
+
+
+Nigeria:{
+
+
+Lagos:[
+"Ikeja",
+"Ikorodu",
+"Epe"
+],
+
+
+Oyo:[
+"Ibadan",
+"Ogbomosho",
+"Oyo"
+],
+
+
+Ekiti:[
+"Ado-Ekiti",
+"Ikole",
+"Ikere"
+]
+
+
+},
+
+
+
+Ghana:{
+
+
+"Greater Accra":[
+"Accra",
+"Tema",
+"Madina"
+],
+
+
+Ashanti:[
+"Kumasi",
+"Obuasi",
+"Ejisu"
+]
+
+
+}
+
+
+};
+
+
+
+
+// Get elements
+
+
+const country =
+document.getElementById("country");
+
+
+const countryList =
+document.getElementById("countryList");
+
+
+const state =
+document.getElementById("state");
+
+
+const city =
+document.getElementById("city");
+
+
+const stateInput =
+document.getElementById("stateInput");
+
+
+const cityInput =
+document.getElementById("cityInput");
+
+
+
+const allCountries =
+Object.keys(countries);
+
+
+
+
+
+// SEARCH COUNTRY
+
+
+country.addEventListener("input",function(){
+
+
+let searchValue =
+this.value.toLowerCase();
+
+
+
+countryList.innerHTML="";
+
+
+
+let filteredCountries =
+allCountries.filter(function(countryName){
+
+
+return countryName
+.toLowerCase()
+.includes(searchValue);
+
+
+});
+
+
+
+if(searchValue === ""){
+
+countryList.style.display="none";
+
+return;
+
+}
+
+
+
+if(filteredCountries.length === 0){
+
+
+countryList.style.display="block";
+
+countryList.innerHTML =
+"Country not found.";
+
+return;
+
+
+}
+
+
+
+countryList.style.display="block";
+
+
+
+filteredCountries.forEach(function(countryName){
+
+
+
+let item =
+document.createElement("div");
+
+
+
+item.textContent =
+countryName;
+
+
+
+countryList.appendChild(item);
+
+
+
+
+// CLICK COUNTRY
+
+
+item.addEventListener("click",function(){
+
+
+
+country.value =
+countryName;
+
+
+countryList.style.display="none";
+
+
+
+loadCountry(countryName);
+
+
+
+});
+
+
+
+});
+
+
+
+});
+
+
+
+
+
+
+
+function loadCountry(selectedCountry){
+
+
+
+// reset
+
+state.innerHTML =
+`
+<option value="">
+Select State
+</option>
+`;
+
+
+city.innerHTML =
+`
+<option value="">
+Select City
+</option>
+`;
+
+
+
+cityInput.value="";
+stateInput.value="";
+
+
+
+
+
+if(selectedCountry === "Nigeria"){
+
+
+
+// show selects
+
+state.style.display="block";
+
+city.style.display="block";
+
+
+stateInput.style.display="none";
+
+cityInput.style.display="none";
+
+
+
+
+// load states
+
+
+for(let singleState in countries[selectedCountry]){
+
+
+let option =
+document.createElement("option");
+
+
+option.value =
+singleState;
+
+
+option.textContent =
+singleState;
+
+
+state.appendChild(option);
+
+
+
+}
+
+
+
+}
+
+
+
+else{
+
+
+
+// other countries
+
+
+state.style.display="none";
+
+city.style.display="none";
+
+
+stateInput.style.display="block";
+
+cityInput.style.display="block";
+
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+// STATE CHANGE
+
+
+state.addEventListener("change",function(){
+
+
+
+city.innerHTML=
+`
+<option value="">
+Select City
+</option>
+`;
+
+
+
+let selectedCountry =
+country.value;
+
+
+
+let selectedState =
+state.value;
+
+
+
+if(selectedState===""){
+return;
+}
+
+
+
+let cities =
+countries[selectedCountry][selectedState];
+
+
+
+cities.forEach(function(singleCity){
+
+
+
+let option =
+document.createElement("option");
+
+
+option.value =
+singleCity;
+
+
+option.textContent =
+singleCity;
+
+
+city.appendChild(option);
+
+
+
+});
+
+
+
+});
+
+
+
+
+
+</script>
+
+
+</body>
+</html>

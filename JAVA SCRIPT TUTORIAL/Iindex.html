@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button type="button" onclick="document.getElementById('demo').innerHTML = Date()">Click here to check</button>
+    <p id="demo"></p>
+       <p id="demm1"></p>
+        <p id="mab"></p>
+
+        <p>Input your age to vote</p>
+        <input id="age"    value="18"/>
+
+        <button  onclick="myFunction()">Try it</button>
+        <p id="demo"></p>
+
+        <div onmouseover="mOver(this)" onmouseout="mOut(this)" style="background-color: red; width: 40px; height: 100px; padding: 20px;">Mouse over on me</div>
+    <script>  
+
+    function mOver(obj){
+        obj.innerHTML="Thank you for clicking"
+    }
+    function mOut(obj){
+        obj.innerHTML ="Mouse over me"
+    }
+
+     function myFunction(){
+        var age, voteable;
+        age= document.getElementById('age').value;
+        voteable = (age<18)? "too young":"too old"; 
+        document.getElementById("demo").innerHTML = voteable + " " + "to vote";
+    }
+    
+        let studentName = "Ayeloja Theophilus";
+        let score = 82; 
+
+        let grade;
+        let remark;
+
+        if(score >=70){
+            grade = "A";
+            remark= "Excellent";
+        }
+
+        console.log("Student: ", studentName);
+        console.log("Grade" , grade );
+        console.log("Remark", remark);
+        /*--Traffic Light --*/
+
+        let redLight = "Stop";
+        let greenLight = "Go";
+        let yellowLight = "Ready";
+
+        let Red;
+        let Yellow;
+        let Green;
+        let Light
+
+        if(Traffic ="Red"){
+            light = "Stop";
+        }
+            if(Traffic ="Yellow"){
+            light = "Ready";
+        }
+            if(Traffic ="Green"){
+            light = "Go";
+        }
+        else{
+            "Otherwise";
+        }
+
+        console.log( "Red Light: " , redLight);
+        console.log( "Yellow Light: " , yellowLight);
+        console.log( "Green Light: " , greenLight);
+
+
+
+        for(let i =1; i<=100; i++){
+            console.log("Welcome Student" , i);
+        }
+
+        for(let i =100; i>=1; i--){
+            console.log(i);
+        }
+
+
+  var person = {
+  firstName : "John",
+  lastName  : "Doe",
+  age     : 50,
+  eyeColor  : "blue"
+};
+
+    document.getElementById("demm1").innerHTML =
+    person.firstName + " is " + person.age + " years old.";
+
+
+    
+    let customers = ["John", "David"];
+    customers.push("Esther");
+    console.log(customers);
+
+
+
+
+        
+    ]
+</script>
+
+        
+
+    
+</body>
+</html>
+
+

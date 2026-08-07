@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="dom.css">
+    <style>
+        .search-box {
+            margin-bottom: 8px;
+            width: 100%;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+        .not-found {
+            color: red;
+            font-size: 12px;
+            display: none;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container"> 
+
+        <!-- Search input for countries -->
+        <label for="country-search">Search Country</label>
+        <input type="text" id="country-search" class="search-box" placeholder="Type to search country...">
+        <div id="country-not-found" class="not-found">Country not found</div>
+
+        <br>
+
+        <label for="country">Country</label>
+        <select name="Select Country" id="country">
+            <option value="">Select Country</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="Ghana">Ghana</option>
+            <option value="United States">United States</option>
+            <option value="Canada">Canada</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="South Africa">South Africa</option>
+            <option value="Kenya">Kenya</option>
+            <option value="Germany">Germany</option>
+            <option value="France">France</option>
+            <option value="Australia">Australia</option>
+            <option value="India">India</option>
+        </select>
+
+        <br><br>
+
+        <div id="state-container">
+            <label for="state">State</label>
+            <div id="state-wrapper">
+                <select name="Select State" id="state">
+                    <option value="">Select State</option>
+                </select>
+            </div>
+        </div>
+        
+        <br><br>
+
+        <div id="city-container">
+            <label for="city">City</label>
+            <div id="city-wrapper">
+                <select name="Select City" id="city">
+                    <option value="">Select City</option>
+                </select>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* We created a variable */
+        const countries = {
+            Nigeria: {
+                Lagos: ["Ikeja", "Ikorodu", "Epe"],
+                Oyo: ["Ibadan", "Ogbomosho", "Oyo"],
+                Ekiti: ["Ado-Ekiti", "Ikole", "Ikere"]
+            },
+            
+        };
+
+        /* We tell javascript to find the dropdown and search elements */
+        const countrySearch = document.getElementById("country-search");
+        const country = document.getElementById("country");
+        const countryNotFound = document.getElementById("country-not-found");
+        
+        const stateWrapper = document.getElementById("state-wrapper");
+        const cityWrapper = document.getElementById("city-wrapper");
+
+        /* Country search filter functionality */
+        countrySearch.addEventListener("input", function () {
+            const filter = this.value.toLowerCase();
+            const options = country.options;
+            let matchCount = 0;
+
+            for (let i = 1; i < options.length; i++) {
+                const txtValue = options[i].textContent || options[i].innerText;
+                if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                    options[i].style.display = "";
+                    matchCount++;
+                } else {
+                    options[i].style.display = "none";
+                }
+            }
+
+            if (matchCount === 0 && filter !== "") {
+                countryNotFound.style.display = "block";
+            } else {
+                countryNotFound.style.display = "none";
+            }
+        });
+
+        /* Helper to switch state and city between select dropdowns and text inputs */
+        function setFieldType(isSelect) {
+            if (isSelect) {
+                stateWrapper.innerHTML = `
+                    <select name="Select State" id="state">
+                        <option value="">Select State</option>
+                    </select>`;
+                cityWrapper.innerHTML = `
+                    <select name="Select City" id="city">
+                        <option value="">Select City</option>
+                    </select>`;
+                attachNigeriaListeners();
+            } else {
+                stateWrapper.innerHTML = `
+                    <input type="text" name="state" id="state" placeholder="Enter State / Region">`;
+                cityWrapper.innerHTML = `
+                    <input type="text" name="city" id="city" placeholder="Enter City">`;
+            }
+        }
+
+        /* This place tells us whether the user change the country or not and it help javascript to confirm the selected country */
+        country.addEventListener("change", function () {
+            const selectedCountry = this.value;
+
+            if (selectedCountry === "Nigeria") {
+                setFieldType(true);
+                const state = document.getElementById("state");
+                const states = countries["Nigeria"];
+
+                for (let singleState in states) {
+                    const option = document.createElement("option");
+                    option.textContent = singleState;
+                    option.value = singleState;
+                    state.appendChild(option);
+                }
+            } else {
+                setFieldType(false);
+            }
+        });
+
+        function attachNigeriaListeners() {
+            const state = document.getElementById("state");
+            const city = document.getElementById("city");
+
+            state.addEventListener("change", function () {
+                const selectedCountry = country.value;
+                const selectedState = state.value;
+
+                city.length = 1;
+
+                if (selectedState === ""){
+                    return;
+                } 
+
+                const cities = countries[selectedCountry][selectedState];
+
+                for (let singleCity of cities) {
+                    const option = document.createElement("option");
+                    option.textContent = singleCity;
+                    option.value = singleCity;
+                    city.appendChild(option);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
