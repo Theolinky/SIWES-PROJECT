@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="dom.css">
+    <link rel="stylesheet" href="select.css">
 </head>
 
 <body>
@@ -13,23 +13,30 @@
     
     <div class="container"> 
         
-    <label for="country">Country</label>
+   <label for="countrySearch">Country</label>
 
+    <div class="country-dropdown">
 
-       <select id="country">
-            <option value="">Select Country</option>
-            <option value="Nigeria">Nigeria</option>
-            <option value="Ghana">Ghana</option>
-            <option value="United States">United States</option>
-            <option value="Canada">Canada</option>
-            <option value="United Kingdom">United Kingdom</option>
-            <option value="South Africa">South Africa</option>
-            <option value="Kenya">Kenya</option>
-            <option value="India">India</option>
-            <option value="China">China</option>
-            <option value="Brazil">Brazil</option>
+    <!-- Selected country -->
+    <div id="selectedCountry" class="selected-country">
+        Select Country
+    </div>
 
-    </select>
+    <!-- Dropdown -->
+    <div id="countryDropdown" class="dropdown-content">
+
+        <!-- Search -->
+        <input
+            type="text"
+            id="countrySearch"
+            placeholder="Search country...">
+
+        <!-- Country List -->
+        <div id="countryList"></div>
+
+    </div>
+
+</div>
     <br><br>
 
         <label for="state">State</label>
@@ -64,6 +71,25 @@
 
 
     <script>
+
+        // ===========================
+// DATA
+// ===========================
+
+        const countryNames = [
+
+            "Nigeria",
+            "Ghana",
+            "United States",
+            "Canada",
+            "United Kingdom",
+            "South Africa",
+            "Kenya",
+            "India",
+            "China",
+            "Brazil"
+
+        ];
         /* We created a variable */
 
 
@@ -80,45 +106,99 @@
          }
     };
 
-    /* We tell java script to find the dropdown*/
-
-        const country =  document.getElementById("country");
+            /* We tell java script to find the dropdown*/
+        // ===========================
+        // DOM ELEMENTS
+        // ===========================
+        
         const state= document.getElementById("state");
-        const city = document.getElementById("city")
+        const city = document.getElementById("city");
+
+        
         const stateInput = document.getElementById("stateInput");
+        const cityInput = document.getElementById("cityInput");
         const countryList = document.getElementById("countryList");
-    
-    /* This place tells us whether the user change the country or not and it help javacript to confirm the selected country */
-            country.addEventListener("change", function () {
+        const selectedCountry = document.getElementById("selectedCountry");
+        const countryDropdown = document.getElementById("countryDropdown");
+        const countrySearch = document.getElementById("countrySearch");
+
+
+                // ===========================
+        // VARIABLES
+        // ===========================
+
+        
+        let selectedCountryValue = "";
+
+
+
+                    // ===========================
+            // HELPER FUNCTIONS
+            // ===========================
+
+            function resetFields() {
+
                 state.length = 1;
                 city.length = 1;
 
-
-                state.value = "";
-                city.value = ""; 
                 state.selectedIndex = 0;
                 city.selectedIndex = 0;
-
-
 
                 stateInput.value = "";
                 cityInput.value = "";
 
-            const selectedCountry = this.value;
+            }
 
 
-                if (selectedCountry === ""){
+            function displayCountries(searchText = "") {
+
+    countryList.innerHTML = "";
+
+    let found = false;
+
+    countryNames.forEach(function (countryName) {
+
+        if (
+            countryName
+                .toLowerCase()
+                .includes(searchText.toLowerCase())
+        ) {
+
+            found = true;
+
+            const item = document.createElement("div");
+
+            item.textContent = countryName;
+
+            item.classList.add("country-item");
+
+            item.addEventListener("click", function () {
+
+                selectedCountryValue = countryName;
+
+                selectedCountry.textContent = countryName;
+
+                countryDropdown.style.display = "none";
+
+                countrySearch.value = "";
+
+                resetFields();
+
+                if (selectedCountryValue === "Nigeria") {
+
                     state.style.display = "block";
-                   city.style.display = "block";
+                    city.style.display = "block";
 
                     stateInput.style.display = "none";
-                    cityInput.style.display = "none";   
+                    cityInput.style.display = "none";
+
+                    loadStates(selectedCountryValue);
+
+                    state.focus();
+
                     return;
+
                 }
-
-                else {
-
-        // Any other country
 
                 state.style.display = "none";
                 city.style.display = "none";
@@ -126,19 +206,67 @@
                 stateInput.style.display = "block";
                 cityInput.style.display = "block";
 
-                state.value = "";
-                city.value = "";
+                stateInput.focus();
 
-                stateInput.value = "";
-                cityInput.value = "";
+            });
 
-            }
-                
-                loadStates(selectedCountry);
-    
+            countryList.appendChild();
+
+        }
+
+    });
+
+    if (!found) {
+
+        const notFound = document.createElement("div");
+
+        notFound.textContent = "Country not found";
+
+        notFound.classList.add("country-not-found");
+
+        countryList.appendChild(notFound);
+
+    }
+
+}
+
+        displayCountries();
+
+                    
+
+            selectedCountry.addEventListener("click", function () {
+                    displayCountries(this.value);
+
+        if (countryDropdown.style.display === "block") {
+
+            countryDropdown.style.display = "none";
+
+        } else {
+
+        displayCountries();
+
+
+            countryDropdown.style.display = "block";
+
+            countrySearch.focus();
+
+        }
+
+    });
+
+
+    document.addEventListener("click", function (event) {
+
+    if (!event.target.closest(".country-dropdown")) {
+
+        countryDropdown.style.display = "none";
+
+    }
 
 });
 
+
+   
 
 
         function loadStates(selectedCountry) {
@@ -192,8 +320,6 @@ function loadCities(selectedCountry, selectedState) {
 
 }
 
-
-       
 
     </script>
 

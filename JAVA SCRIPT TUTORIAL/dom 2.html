@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="Select.css">
+</head>
+
+<body>
+
+
+    
+    <div class="container"> 
+        
+    <label for="country">Country</label>
+
+
+       <select id="country">
+            <option value="">Select Country</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="Ghana">Ghana</option>
+            <option value="United States">United States</option>
+            <option value="Canada">Canada</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="South Africa">South Africa</option>
+            <option value="Kenya">Kenya</option>
+            <option value="India">India</option>
+            <option value="China">China</option>
+            <option value="Brazil">Brazil</option>
+
+    </select>
+    <br><br>
+
+        <label for="state">State</label>
+
+    <select id="state">
+        <option value="">Select State</option>
+    </select>
+
+        <input
+    type="text"
+    id="stateInput"
+    placeholder="Enter your state"
+    style="display: none;">
+
+    <br><br>
+
+    <!-- City -->
+    <label for="city">City</label>
+
+    <select id="city">
+        <option value="">Select City</option>
+    </select>
+
+    <input
+    type="text"
+    id="cityInput"
+    placeholder="Enter your city"
+    style="display: none;">
+
+    </div>
+
+
+
+    <script>
+        /* We created a variable */
+
+
+       const countries = {
+      
+                Nigeria:{
+            Lagos:["Ikeja","Ikorodu","Epe"],
+            Oyo:["Ibadan","Ogbomosho","Oyo"],
+            Ekiti:["Ado-Ekiti","Ikole","Ikere"]
+         },
+                Ghana:{
+            "Greater Accra":["Accra","Tema","Madina"],
+            Ashanti:["Kumasi","Obuasi","Ejisu"]
+         }
+    };
+
+    /* We tell java script to find the dropdown*/
+
+        const country =  document.getElementById("country");
+        const state= document.getElementById("state");
+        const city = document.getElementById("city")
+        const stateInput = document.getElementById("stateInput");
+        const countryList = document.getElementById("countryList");
+    
+    /* This place tells us whether the user change the country or not and it help javacript to confirm the selected country */
+            country.addEventListener("change", function () {
+                state.length = 1;
+                city.length = 1;
+
+
+                state.value = "";
+                city.value = ""; 
+                state.selectedIndex = 0;
+                city.selectedIndex = 0;
+
+
+
+                stateInput.value = "";
+                cityInput.value = "";
+
+            const selectedCountry = this.value;
+
+
+                if (selectedCountry === ""){
+                    state.style.display = "block";
+                   city.style.display = "block";
+
+                    stateInput.style.display = "none";
+                    cityInput.style.display = "none";  
+                    
+                    
+                      loadStates(selectedCountry);
+
+                        state.focus();
+                    return;
+                }
+
+
+                if (selectedCountry === "Nigeria") {
+
+                // Show the dropdowns
+                state.style.display = "block";
+                city.style.display = "block";
+
+                // Hide the text inputs
+                stateInput.style.display = "none";
+                cityInput.style.display = "none";
+
+                // Load Nigerian states
+                loadStates(selectedCountry);
+
+                return;
+            }
+
+                else {
+
+        // Any other country
+
+                state.style.display = "none";
+                city.style.display = "none";
+
+                stateInput.style.display = "block";
+                cityInput.style.display = "block";
+                     stateInput.focus();
+            }
+                
+            
+    
+
+});
+
+
+
+        function loadStates(selectedCountry) {
+
+    const states = countries[selectedCountry];
+
+    for (let singleState in states) {
+
+        const option = document.createElement("option");
+
+        option.textContent = singleState;
+        option.value = singleState;
+
+        state.appendChild(option);
+
+    }
+
+}
+
+        state.addEventListener("change", function () {
+
+    const selectedCountry = country.value;
+
+    const selectedState = state.value;
+
+    city.length = 1;
+
+    if (selectedState === ""){
+        return;
+
+    } 
+
+    loadCities(selectedCountry, selectedState);
+
+});
+
+function loadCities(selectedCountry, selectedState) {
+
+    const cities = countries[selectedCountry][selectedState];
+
+    for (let singleCity of cities) {
+
+        const option = document.createElement("option");
+
+        option.textContent = singleCity;
+        option.value = singleCity;
+
+        city.appendChild(option);
+
+    }
+
+}
+
+
+       
+
+    </script>
+
+</body>
+</html>
