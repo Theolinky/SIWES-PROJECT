@@ -4,16 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="select.css">
+    <link rel="stylesheet" href="dom.css">
 </head>
 
 <body>
 
+<div class="container">
 
-    
-    <div class="container"> 
-        
-   <label for="countrySearch">Country</label>
+    <div class="form-wrapper">
+
+        <div class="form-slider">
+
+            <!-- FORM 1 -->
+
+            <div class="form-page">
+
+                <!-- Your existing Country, State and City form goes here -->
+                   <label for="countrySearch">Country</label>
 
     <div class="country-dropdown">
 
@@ -69,6 +76,33 @@
     </div>
 
 
+            <!-- FORM 2 -->
+
+            <div class="form-page">
+
+                <h2>Second Form</h2>
+
+                <label>First Name</label>
+                <input type="text">
+
+                <br><br>
+
+                <label>Email</label>
+                <input type="email">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    
+
+        
+   
 
     <script>
 
@@ -319,6 +353,17 @@ function loadCities(selectedCountry, selectedState) {
     }
 
 }
+
+const slider = document.querySelector(".form-slider");
+
+const nextBtn = document.getElementById("nextBtn");
+
+const prevBtn = document.getElementById("prevBtn");
+nextBtn.addEventListener("click", function () {
+
+    slider.style.transform = "translateX(-50%)";
+
+});
 
 
     </script>

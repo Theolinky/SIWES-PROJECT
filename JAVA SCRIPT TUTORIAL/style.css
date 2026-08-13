@@ -106,3 +106,16 @@ select{
     font-size: 16px;
     
 }
+/* ===========================
+   FORM SLIDER
+=========================== */
+
+.form-slider{
+
+    display:flex;
+
+    width:200%;
+
+    transition:0.5s;
+
+}

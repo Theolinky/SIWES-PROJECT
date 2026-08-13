@@ -19,7 +19,37 @@ body{
     padding: 30px;
     border-radius: 10px;
 
-}/* Hide the dropdown content by default */
+}
+    /* ===========================
+   FORM SLIDER
+=========================== */
+
+.form-slider{
+
+    display:flex;
+
+    width:200%;
+
+    transition:0.5s;
+
+}
+
+/* ===========================
+   FORM PAGE
+=========================== */
+
+.form-page{
+
+    width:50%;
+
+    padding:20px;
+
+    box-sizing:border-box;
+
+}
+
+
+/* Hide the dropdown content by default */
 .dropdown-content {
     display: none;
     position: absolute;

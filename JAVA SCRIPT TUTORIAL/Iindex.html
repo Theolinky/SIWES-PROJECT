@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+
+        <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
 <body>
     <button type="button" onclick="document.getElementById('demo').innerHTML = Date()">Click here to check</button>
     <p id="demo"></p>
@@ -106,13 +111,424 @@
 
 
 
-        
-    ]
+   
 </script>
 
-        
+    <button class="btn btn-primary">
+    Click Me
+</button>    
+<h1 class="text-danger">Hello</h1>
 
-    
+    <h1 class="text-info">Hello</h1>
+    <p class="bg-dark text-white p-3">
+    Welcome to Bootstrap
+</p>
+
+
+<button type="button" class="btn">Basic</button>
+<button type="button" class="btn btn-primary">Primary</button>
+<button type="button" class="btn btn-secondary">Secondary</button>
+<button type="button" class="btn btn-success">Success</button>
+<button type="button" class="btn btn-info">Info</button>
+<button type="button" class="btn btn-warning">Warning</button>
+<button type="button" class="btn btn-danger">Danger</button>
+<button type="button" class="btn btn-dark">Dark</button>
+<button type="button" class="btn btn-light">Light</button>
+<button type="button" class="btn btn-link">Link</button>
+
+
+<a href="#" class="btn btn-info" role="button">Link Button</a>
+<button type="button" class="btn btn-info">Button</button>
+<input type="button" class="btn btn-info" value="Input Button">
+<input type="submit" class="btn btn-info" value="Submit Button">
+
+
+tton type="button" class="btn btn-outline-primary">Primary</button>
+<button type="button" class="btn btn-outline-secondary">Secondary</button>
+<button type="button" class="btn btn-outline-success">Success</button>
+<button type="button" class="btn btn-outline-info">Info</button>
+<button type="button" class="btn btn-outline-warning">Warning</button>
+<button type="button" class="btn btn-outline-danger">Danger</button>
+<button type="button" class="btn btn-outline-dark">Dark</button>
+<button type="button" class="btn btn-outline-light text-dark">Light</button>
+
+
+<button class="btn btn-primary">
+  <span class="spinner-border spinner-border-sm"></span>
+</button>
+
+<button class="btn btn-primary">
+  <span class="spinner-border spinner-border-sm"></span>
+  Loading..
+</button>
+
+<button class="btn btn-primary" disabled>
+  <span class="spinner-border spinner-border-sm"></span>
+  Loading..
+</button>
+
+<button class="btn btn-primary" disabled>
+  <span class="spinner-grow spinner-grow-sm"></span>
+  Loading..
+</button>
+
+
+<div class="btn-group">
+  <button type="button" class="btn btn-primary">Apple</button>
+  <button type="button" class="btn btn-primary">Samsung</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+       Sony
+    </button>
+    <div class="dropdown-menu">
+      <a class="dropdown-item" href="#">Tablet</a>
+      <a class="dropdown-item" href="#">Smartphone</a>
+    </div>
+  </div>
+</div>
+
+<div class="btn-group">
+  <button type="button" class="btn btn-primary">Apple</button>
+  <button type="button" class="btn btn-primary">Samsung</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+       Sony
+    </button>
+    <div class="dropdown-menu">
+      <a class="dropdown-item" href="#">Tablet</a>
+      <a class="dropdown-item" href="#">Smartphone</a>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="btn btn-primary">
+  Messages <span class="badge badge-light">4</span>
+</button>
+
+
+<form action="/action_page.php">
+  <div class="form-group" >
+    <label for="email">Email address:</label>
+    <input type="email" class="form-control" placeholder="Enter email" id="email"  style="width: 30%">
+  </div>
+  <div class="form-group">
+    <label for="pwd">Password:</label> <br>
+    <input type="password" class="form-control" placeholder="Enter password" id="pwd">
+  </div>
+
+  <div class="form-group form-check">
+    <label class="form-check-label">
+        <br>
+      <input class="form-check-input" type="checkbox"> Remember me
+    </label><br> <br>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+
+
+
+<br> <br>
+
+<div class="container text-center mt-5">
+<h2 class="text-primary" >WELCOME TO MY WEBSITE</h2>
+</div>
+
+<br><br>
+
+<div class="continer text-center mt-5">
+  <h1 class="text-primary">Bootstrap Practice</h1>
+  <p class="text-secondary">Learning Bootstrap is fun!</p>
+
+
+
+  <div class="bg-success">
+    <P class="text-light">Sucess Message</P>
+  </div><br>
+
+  <div class="bg-warning">
+    <p class="text-dark">Warning</p>
+  </div>
+</div>
+
+
+
+<div class="container mt-5">
+
+    <div class="row">
+
+        <div class="col bg-primary text-white text-center p-3">
+            Column 1
+        </div>
+
+        <div class="col bg-success text-white p-3">
+            Column 2
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="container mt-5">
+
+    <div class="row">
+
+        <div class="col-4 bg-primary text-white p-3">
+            One
+
+        </div> 
+
+        <div class="col-4 bg-danger text-white p-3">
+            Two
+        </div>
+
+        <div class="col bg-success text-white p-3">
+            Three
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="container mt-5">
+
+    <div class="row">
+
+        <div class="col-md-4 bg-primary text-white p-3">
+            Card 1
+        </div>
+
+        <div class="col-md-4 bg-success text-white p-3">
+            Card 2
+        </div>
+
+        <div class="col-md-4 bg-danger text-white p-3">
+            Card 3
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="container">
+  <div class="text-primary text-center">My Portfolio</div>
+
+<br><br>
+<div class="row">
+  <div class="col text-warning">HTML</div>
+
+
+
+  <div class="col text-primary">CSS</div>
+
+
+  <div class="col text-danger">JAVASCRIPT</div>
+  
+  <br> <br>
+<br>
+<br>
+
+</div>
+<div class="row">
+ <div class="col bg-success txt-white p-3">About Me</div>
+    <div class="col bg-danger txt-white p-3">Contact</div>
+</div>
+
+<div class="col-8 bg-info p-4">
+    <h3>About Me</h3>
+
+    <p>
+        I am learning Bootstrap from scratch to become a professional Front-End Developer.
+    </p>
+</div>
+ 
+
+
+<div class="container mt-5">
+
+    <h1 class="text-center text-primary mb-5">
+        My Portfolio
+    </h1>
+
+    <div class="row">
+
+        <div class="col bg-primary text-white p-4 text-center">
+            HTML
+        </div>
+
+        <div class="col bg-success text-white p-4 text-center">
+            CSS
+        </div>
+
+        <div class="col bg-danger text-white p-4 text-center">
+            JavaScript
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-8 bg-info p-4">
+
+            <h3>About Me</h3>
+
+            <p>
+                I am learning Bootstrap from scratch to become a professional Front-End Developer.
+            </p>
+
+        </div>
+
+        <div class="col-4 bg-warning p-4">
+
+            <h3>Contact</h3>
+
+            <p>Email: example@email.com</p>
+
+            <p>Phone: +234 XXX XXX XXXX</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<h1 class="display-1">Display 1</h1>
+<h1 class="display-2">Display 2</h1>
+<h1 class="display-3">Display 3</h1>
+<h1 class="display-4">Display 4</h1>
+<h1 class="display-5">Display 5</h1>
+<h1 class="display-6">Display 6</h1>
+
+<p class="fw-bold">
+    I am bold.
+</p>
+<button class="btn btn-success">
+    Click Me
+</button>
+
+<button class="btn btn-primary">
+    Primary
+</button>
+
+<button class="btn btn-secondary">
+    Secondary
+</button>
+
+<button class="btn btn-warning">
+    Warning
+</button>
+
+<button class="btn btn-outline-primary">
+    Learn More
+</button>
+
+<button class="btn btn-primary btn-lg">
+    Large Button
+</button>
+
+<button class="btn btn-primary btn-sm">
+    Small Button
+</button>
+
+<button class="btn btn-success w-100">
+    Register
+</button> <br><br>
+
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h3 class="card-title">
+            Web Development
+        </h3>
+
+        <p class="card-text">
+            I build modern and responsive websites.
+        </p>
+
+        <button class="btn btn-primary">
+            Read More
+        </button>
+
+    </div>
+
+</div> <br><br>
+
+
+<div class="display-4">Ayeloja Theophilus</div>
+<p  class="text-secondary fs-4">Front-End Developer</p>
+<button class="btn btn-primary">Hire Me</button>
+<button class="btn btn-success">Portfolio</button>
+
+<div class="card">
+  <div class="card-body">
+    <h3 class="card-title">Web Devlopment</h3>
+    <p class="card-text">I build mordern and reponse website</p>
+
+    <button class="btn btn-secondary btn-lg">Read More</button>
+  </div>
+</div>
+
+
+<nav class="navbar bg-dark">
+
+    <div class="container">
+
+        <a href="#" class="navbar-brand text-white">
+            My Portfolio
+        </a>
+
+         <a href="#" class="text-success btn btn-light text-decoration-none me-3">
+        Home
+    </a>
+
+    <a href="#" class="text-primary text-decoration-none me-3">
+        About
+    </a>
+
+    <a href="#" class="text-danger text-decoration-none me-3">
+        Services
+    </a>
+
+    <a href="#" class="text-warning text-decoration-none">
+        Contact
+    </a>
+
+    </div>
+
+</nav>
+
+
+<a href="#" class="navbar-brand text-white">
+    My Portfolio
+</a>
+
+<div>
+
+    <a href="#" class="text-success text-decoration-none me-3">
+        Home
+    </a>
+
+    <a href="#" class="text-primary text-decoration-none me-3">
+        About
+    </a>
+
+    <a href="#" class="text-danger text-decoration-none me-3">
+        Services
+    </a>
+
+    <a href="#" class="text-warning text-decoration-none">
+        Contact
+    </a>
+
+</div>
+
 </body>
 </html>
 

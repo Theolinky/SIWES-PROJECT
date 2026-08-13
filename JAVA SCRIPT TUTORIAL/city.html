@@ -2,509 +2,90 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Country State City Search</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Country State City</title>
 <style>
+body{font-family:Arial,sans-serif;background:#f4f4f4}
 
-body{
-    font-family: Arial, sans-serif;
-}
+.container{max-width:500px;margin:40px auto;background:#fff;padding:20px;border-radius:8px}
+label{display:block;margin:10px 0 5px}
+.country-dropdown{position:relative}
 
-.container{
-    width:300px;
-    margin:50px auto;
-}
+.selected-country,.dropdown-content input,select,#stateInput,#cityInput{width:100%;box-sizing:border-box;padding:10px}
 
+.selected-country{border:1px solid #ccc;background:#fff;cursor:pointer}
 
-input, select{
-    width:100%;
-    padding:10px;
-    margin-top:5px;
-}
+.dropdown-content{display:none;position:absolute;left:0;right:0;background:#fff;border:1px solid #ccc;z-index:10}
 
+#countryList,.list{max-height:180px;overflow:auto}
 
-#countryList{
-    border:1px solid #ccc;
-    display:none;
-}
+.country-item,.list div{padding:8px;cursor:pointer}
 
+.country-item:hover,.list div:hover{background:#eee}
 
-#countryList div{
-    padding:10px;
-    cursor:pointer;
-}
-
-
-#countryList div:hover{
-    background:#eee;
-}
-
-
-#stateInput,
-#cityInput{
-    display:none;
-}
-
-
+.country-not-found{padding:8px;color:#888}
 </style>
-
 </head>
-
-
 <body>
-
-
 <div class="container">
-
-
 <label>Country</label>
-
-<input 
-type="text"
-id="country"
-placeholder="Search or type country"
-autocomplete="off">
-
-
+<div class="country-dropdown">
+<div id="selectedCountry" class="selected-country">Select Country</div>
+<div id="countryDropdown" class="dropdown-content">
+<input id="countrySearch" placeholder="Search country...">
 <div id="countryList"></div>
-
-
-<br><br>
-
-
-<label>State</label>
-
-
-<select id="state">
-
-<option value="">
-Select State
-</option>
-
-</select>
-
-
-<input 
-type="text"
-id="stateInput"
-placeholder="Enter your state/province">
-
-
-
-<br><br>
-
-
-
-<label>City</label>
-
-
-<select id="city">
-
-<option value="">
-Select City
-</option>
-
-</select>
-
-
-<input
-type="text"
-id="cityInput"
-placeholder="Enter your city">
-
-
-
+</div>
 </div>
 
-
-
-
+<label>State</label>
+<select id="state"><option value="">Select State</option></select>
+<input id="stateInput" placeholder="Enter your state" style="display:none">
+<label>City</label>
+<select id="city"><option value="">Select City</option></select>
+<input id="cityInput" placeholder="Enter your city" style="display:none">
+</div>
 
 <script>
-
-
-const countries = {
-
-
-Nigeria:{
-
-
-Lagos:[
-"Ikeja",
-"Ikorodu",
-"Epe"
-],
-
-
-Oyo:[
-"Ibadan",
-"Ogbomosho",
-"Oyo"
-],
-
-
-Ekiti:[
-"Ado-Ekiti",
-"Ikole",
-"Ikere"
-]
-
-
-},
-
-
-
-Ghana:{
-
-
-"Greater Accra":[
-"Accra",
-"Tema",
-"Madina"
-],
-
-
-Ashanti:[
-"Kumasi",
-"Obuasi",
-"Ejisu"
-]
-
-
-}
-
-
+const countryNames=["Nigeria","Ghana","United States","Canada","United Kingdom","South Africa","Kenya","India","China","Brazil"];
+const countries={
+Nigeria:{Lagos:["Ikeja","Ikorodu","Epe"],Oyo:["Ibadan","Ogbomosho","Oyo"],Ekiti:["Ado-Ekiti","Ikole","Ikere"]},
+Ghana:{"Greater Accra":["Accra","Tema","Madina"],Ashanti:["Kumasi","Obuasi","Ejisu"]}
 };
+const state=document.getElementById("state"),city=document.getElementById("city");
+const stateInput=document.getElementById("stateInput"),cityInput=document.getElementById("cityInput");
+const countryList=document.getElementById("countryList"),selectedCountry=document.getElementById("selectedCountry");
+const countryDropdown=document.getElementById("countryDropdown"),countrySearch=document.getElementById("countrySearch");
+let selectedCountryValue="";
+
+function resetFields(){state.innerHTML='<option value="">Select State</option>';city.innerHTML='<option value="">Select City</option>';stateInput.value="";cityInput.value="";}
+function displayCountries(search=""){
+countryList.innerHTML="";let found=false;
+countryNames.forEach(c=>{
+if(c.toLowerCase().includes(search.toLowerCase())){
+found=true;
+const d=document.createElement("div");d.className="country-item";d.textContent=c;
+d.onclick=()=>{selectedCountryValue=c;selectedCountry.textContent=c;countryDropdown.style.display="none";countrySearch.value="";resetFields();
+if(countries[c]){state.style.display="block";city.style.display="block";stateInput.style.display="none";cityInput.style.display="none";loadStates(c);}
+else{state.style.display="none";city.style.display="none";stateInput.style.display="block";cityInput.style.display="block";}};
+countryList.appendChild(d);
+}});
 
 
-
-
-// Get elements
-
-
-const country =
-document.getElementById("country");
-
-
-const countryList =
-document.getElementById("countryList");
-
-
-const state =
-document.getElementById("state");
-
-
-const city =
-document.getElementById("city");
-
-
-const stateInput =
-document.getElementById("stateInput");
-
-
-const cityInput =
-document.getElementById("cityInput");
-
-
-
-const allCountries =
-Object.keys(countries);
-
-
-
-
-
-// SEARCH COUNTRY
-
-
-country.addEventListener("input",function(){
-
-
-let searchValue =
-this.value.toLowerCase();
-
-
-
-countryList.innerHTML="";
-
-
-
-let filteredCountries =
-allCountries.filter(function(countryName){
-
-
-return countryName
-.toLowerCase()
-.includes(searchValue);
-
-
-});
-
-
-
-if(searchValue === ""){
-
-countryList.style.display="none";
-
-return;
-
+if(!found){const n=document.createElement("div");n.className="country-not-found";n.textContent="Country not found";countryList.appendChild(n);}
+}
+displayCountries();
+selectedCountry.onclick=()=>{countryDropdown.style.display=countryDropdown.style.display==="block"?"none":"block";displayCountries(countrySearch.value);countrySearch.focus();}
+countrySearch.oninput=e=>displayCountries(e.target.value);
+document.addEventListener("click",e=>{if(!e.target.closest(".country-dropdown"))countryDropdown.style.display="none";});
+function loadStates(country){
+for(const s in countries[country]){
+const o=document.createElement("option");o.value=s;o.textContent=s;state.appendChild(o);}
 }
 
-
-
-if(filteredCountries.length === 0){
-
-
-countryList.style.display="block";
-
-countryList.innerHTML =
-"Country not found.";
-
-return;
-
-
-}
-
-
-
-countryList.style.display="block";
-
-
-
-filteredCountries.forEach(function(countryName){
-
-
-
-let item =
-document.createElement("div");
-
-
-
-item.textContent =
-countryName;
-
-
-
-countryList.appendChild(item);
-
-
-
-
-// CLICK COUNTRY
-
-
-item.addEventListener("click",function(){
-
-
-
-country.value =
-countryName;
-
-
-countryList.style.display="none";
-
-
-
-loadCountry(countryName);
-
-
-
-});
-
-
-
-});
-
-
-
-});
-
-
-
-
-
-
-
-function loadCountry(selectedCountry){
-
-
-
-// reset
-
-state.innerHTML =
-`
-<option value="">
-Select State
-</option>
-`;
-
-
-city.innerHTML =
-`
-<option value="">
-Select City
-</option>
-`;
-
-
-
-cityInput.value="";
-stateInput.value="";
-
-
-
-
-
-if(selectedCountry === "Nigeria"){
-
-
-
-// show selects
-
-state.style.display="block";
-
-city.style.display="block";
-
-
-stateInput.style.display="none";
-
-cityInput.style.display="none";
-
-
-
-
-// load states
-
-
-for(let singleState in countries[selectedCountry]){
-
-
-let option =
-document.createElement("option");
-
-
-option.value =
-singleState;
-
-
-option.textContent =
-singleState;
-
-
-state.appendChild(option);
-
-
-
-}
-
-
-
-}
-
-
-
-else{
-
-
-
-// other countries
-
-
-state.style.display="none";
-
-city.style.display="none";
-
-
-stateInput.style.display="block";
-
-cityInput.style.display="block";
-
-
-
-}
-
-
-
-}
-
-
-
-
-
-
-
-
-// STATE CHANGE
-
-
-state.addEventListener("change",function(){
-
-
-
-city.innerHTML=
-`
-<option value="">
-Select City
-</option>
-`;
-
-
-
-let selectedCountry =
-country.value;
-
-
-
-let selectedState =
-state.value;
-
-
-
-if(selectedState===""){
-return;
-}
-
-
-
-let cities =
-countries[selectedCountry][selectedState];
-
-
-
-cities.forEach(function(singleCity){
-
-
-
-let option =
-document.createElement("option");
-
-
-option.value =
-singleCity;
-
-
-option.textContent =
-singleCity;
-
-
-city.appendChild(option);
-
-
-
-});
-
-
-
-});
-
-
-
-
-
+state.onchange=()=>{
+city.innerHTML='<option value="">Select City</option>';
+if(!state.value)return;
+countries[selectedCountryValue][state.value].forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;city.appendChild(o);});
+};
 </script>
-
-
-</body>
-</html>
+</body></html>
